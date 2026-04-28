@@ -19,9 +19,11 @@ jobs:
 
       - name: Build
         uses: openwrt/gh-action-sdk@main
+        env:
+          PACKAGES: luci-app-adguardhome luci-i18n-adguardhome
 
       - name: Store packages
         uses: actions/upload-artifact@v7
         with:
           name: packages
-          path: bin/packages/${{ matrix.arch }}/packages/*
+          path: bin/packages/${{ env.ARCH }}/packages/*
